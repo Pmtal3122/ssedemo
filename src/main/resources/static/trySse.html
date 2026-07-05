@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Try SSE</title>
+</head>
+<body>
+    <button id="startButton">Start SSE</button>
+
+    <p id="status"></p>
+
+    <script>
+        document.getElementById('startButton').addEventListener('click', function() {
+            const eventSource = new EventSource('http://localhost:8080/sse');
+
+            eventSource.onmessage = function(event) {
+                console.log('Received message:', event.data);
+                document.getElementById("status").innerHTML = "Status: " + event.data;
+
+                if (event.data === '10') {
+                    eventSource.close();
+                }
+            };
+
+            eventSource.onerror = function(error) {
+                console.error('SSE error:', error);
+                eventSource.close();
+            };
+        });
+    </script>
+</body>
+</html>
